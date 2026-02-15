@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BMI Calculator</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>💪 BMI Calculator</h1>
+            <p>Track your health easily</p>
+        </header>
+
+        <main class="app-content">
+            <div class="input-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" placeholder="170" min="50" max="300">
+            </div>
+
+            <div class="input-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" placeholder="70" min="20" max="500">
+            </div>
+
+            <div class="unit-toggle">
+                <button id="unitMetric" class="active">Metric (cm, kg)</button>
+                <button id="unitImperial">Imperial (ft/lbs)</button>
+            </div>
+
+            <button id="calculateBtn" class="calculate-btn">Calculate BMI</button>
+
+            <div id="result" class="result hidden">
+                <div class="bmi-value">
+                    <span id="bmiNumber">--</span>
+                    <span class="bmi-label">Your BMI</span>
+                </div>
+                <div id="bmiCategory" class="bmi-category">--</div>
+                <div class="bmi-bar">
+                    <div id="bmiIndicator" class="bmi-indicator"></div>
+                </div>
+                <div class="health-tip" id="healthTip"></div>
+            </div>
+
+            <div class="history-section">
+                <h3>📊 Recent Calculations</h3>
+                <div id="historyList" class="history-list">
+                    <p class="no-history">No calculations yet</p>
+                </div>
+                <button id="clearHistory" class="clear-btn hidden">Clear History</button>
+            </div>
+
+            <div class="bmi-reference">
+                <h3>📋 BMI Categories</h3>
+                <div class="category-item underweight">
+                    <span class="dot"></span>
+                    <span>Underweight: &lt; 18.5</span>
+                </div>
+                <div class="category-item normal">
+                    <span class="dot"></span>
+                    <span>Normal: 18.5 - 24.9</span>
+                </div>
+                <div class="category-item overweight">
+                    <span class="dot"></span>
+                    <span>Overweight: 25 - 29.9</span>
+                </div>
+                <div class="category-item obese">
+                    <span class="dot"></span>
+                    <span>Obese: ≥ 30</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Made with OpenClaw • Works Offline</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('SW registered'))
+                .catch(err => console.log('SW registration failed'));
+        }
+    </script>
+</body>
+</html>
