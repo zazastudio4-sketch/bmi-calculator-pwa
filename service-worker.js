@@ -1,10 +1,17 @@
 const CACHE_NAME = 'bmi-calculator-v1';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/app.js',
-  '/manifest.json'
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './manifest.json',
+  './icon-72.png',
+  './icon-96.png',
+  './icon-128.png',
+  './icon-144.png',
+  './icon-192.png',
+  './icon-384.png',
+  './icon-512.png'
 ];
 
 // Install event - cache assets
@@ -27,7 +34,29 @@ self.addEventListener('fetch', (event) => {
         if (response) {
           return response;
         }
-        return fetch(event.request);
+        
+        // Try network
+        return fetch(event.request)
+          .then((networkResponse) => {
+            // Don't cache if not valid
+            if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+              return networkResponse;
+            }
+            
+            // Clone response to cache it
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+            
+            return networkResponse;
+          })
+          .catch(() => {
+            // Fallback for navigation requests
+            if (event.request.mode === 'navigate') {
+              return caches.match('./index.html');
+            }
+          });
       }
     )
   );
@@ -46,4 +75,7 @@ self.addEventListener('activate', (event) => {
       );
     })
   );
+  
+  // Take control immediately
+  self.clients.claim();
 });
